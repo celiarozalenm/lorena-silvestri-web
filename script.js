@@ -5,7 +5,11 @@
   if (!toggle || !nav) return;
   const desktop = window.matchMedia('(min-width: 860px)');
 
+  let animTimer;
   const setOpen = (open) => {
+    document.documentElement.classList.add('menu-anim');
+    clearTimeout(animTimer);
+    animTimer = setTimeout(() => document.documentElement.classList.remove('menu-anim'), 250);
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
     nav.classList.toggle('is-open', open);
