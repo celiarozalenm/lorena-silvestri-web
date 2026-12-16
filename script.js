@@ -1,3 +1,30 @@
+// Mobile menu.
+(function () {
+  const toggle = document.querySelector('.menu-toggle');
+  const nav = document.getElementById('site-nav');
+  if (!toggle || !nav) return;
+  const desktop = window.matchMedia('(min-width: 860px)');
+
+  const setOpen = (open) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    nav.classList.toggle('is-open', open);
+    document.documentElement.classList.toggle('menu-open', open);
+  };
+
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  nav.addEventListener('click', (event) => {
+    if (event.target.closest('a')) setOpen(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  desktop.addEventListener('change', () => setOpen(false));
+})();
+
 // Contact form.
 // If data-endpoint is set (Formspree, Web3Forms or similar), the form posts there.
 // Without it, it opens the visitor's email app with the message ready for data-mailto.
